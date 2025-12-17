@@ -81,7 +81,22 @@ export class AgentKit {
         unsupported.push(actionProvider.name);
       }
     }
+import { withTimeout } from "./utils/withTimeout";
 
+// Example: add default timeout to AgentKit options (where options are defined)
+export type AgentKitOptions = {
+  // ...existing options
+  timeoutMs?: number; // default timeout for all actions
+};
+
+// Example: in your execute/run method
+async function runAction<T>(
+  fn: () => Promise<T>,
+  opts?: { timeoutMs?: number }
+): Promise<T> {
+  const timeoutMs = opts?.timeoutMs ?? this.options?.timeoutMs ?? 0;
+  return withTimeout(fn(), timeoutMs, `Action timed out after ${timeoutMs}ms`);
+}
     if (unsupported.length > 0) {
       console.log(
         `Warning: The following action providers are not supported on the current network and will be unavailable: ${unsupported.join(", ")}`,
