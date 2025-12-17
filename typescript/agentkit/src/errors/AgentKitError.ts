@@ -1,0 +1,12 @@
+// typescript/agentkit/src/errors/AgentKitError.ts
+export class AgentKitError extends Error {
+  public readonly code: string;
+  public override readonly cause?: unknown;
+
+  constructor(message: string, code: string, cause?: unknown) {
+    super(message);
+    this.name = "AgentKitError";
+    this.code = code;
+    this.cause = cause;
+  }
+}
